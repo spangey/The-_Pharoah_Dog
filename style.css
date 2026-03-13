@@ -1,0 +1,372 @@
+/* ==========================================
+   THE PHARAOH DOG - INDUSTRIAL EDITION
+   ========================================== */
+
+:root {
+    --void: #050505;
+    --rust: #8B3A3A;
+    --blood: #660000;
+    --chrome: #C0C0C0;
+    --silver: #808080;
+    --toxic: #39FF14;
+    --text: #CCCCCC;
+    --text-dim: #666666;
+    --accent: #FF3300;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 20px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'VT323', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   CANVAS BACKGROUND
+   ========================================== */
+#visualizer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    opacity: 0.3;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(0,0,0,0.8) 100%);
+}
+
+/* ==========================================
+   ENTRY SCREEN
+   ========================================== */
+#entry-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--void);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#entry-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.entry-content {
+    text-align: center;
+    z-index: 1001;
+}
+
+.title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 6rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+    animation: glitch-title 3s infinite;
+    margin-bottom: 3rem;
+    text-shadow:
+        0 0 10px var(--blood),
+        0 0 20px var(--blood),
+        0 0 40px var(--blood);
+}
+
+@keyframes glitch-title {
+    0%, 85%, 100% {
+        transform: translate(0);
+        text-shadow: 0 0 10px var(--blood), 0 0 20px var(--blood), 0 0 40px var(--blood);
+    }
+    86% {
+        transform: translate(-3px, 1px);
+        text-shadow: 3px 0 var(--toxic), -3px 0 var(--rust);
+    }
+    88% {
+        transform: translate(3px, -1px);
+        text-shadow: -3px 0 var(--toxic), 3px 0 var(--rust);
+    }
+    90% { transform: translate(0); }
+}
+
+.start-button {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2rem;
+    padding: 1rem 3rem;
+    background: transparent;
+    border: 2px solid var(--rust);
+    color: var(--rust);
+    cursor: pointer;
+    letter-spacing: 0.3em;
+    transition: all 0.3s ease;
+    animation: pulse-button 2s infinite;
+}
+
+.start-button:hover {
+    background: var(--rust);
+    color: var(--void);
+    box-shadow: 0 0 30px var(--blood);
+}
+
+@keyframes pulse-button {
+    0%, 100% { box-shadow: 0 0 5px var(--blood); }
+    50% { box-shadow: 0 0 20px var(--blood), 0 0 40px var(--blood); }
+}
+
+.warning {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   POEM CONTENT
+   ========================================== */
+#poem {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10vh 1.5rem 30vh;
+}
+
+.stanza {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    margin-bottom: 2rem;
+}
+
+.stanza.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stanza p {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+}
+
+.section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.5em;
+    color: var(--rust) !important;
+    margin-bottom: 2rem !important;
+    border-bottom: 1px solid var(--rust);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.last-days {
+    color: var(--blood) !important;
+    font-size: 1.5rem !important;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.final-line {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.3em;
+    text-align: center;
+}
+
+.draws {
+    font-size: clamp(3rem, 8vw, 6rem) !important;
+    color: var(--rust) !important;
+    text-align: center;
+    animation: pulse-final 2s infinite;
+}
+
+.draws-near {
+    font-size: clamp(4rem, 12vw, 10rem) !important;
+    color: var(--blood) !important;
+    text-align: center;
+    text-shadow:
+        0 0 20px var(--blood),
+        0 0 40px var(--blood),
+        0 0 60px var(--blood);
+    animation: pulse-final 1.5s infinite;
+}
+
+@keyframes pulse-final {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* ==========================================
+   THEMATIC STYLES
+   ========================================== */
+
+/* Decay - rust colored, downward lines */
+.theme-decay { border-left: 3px solid var(--rust); padding-left: 1.5rem; }
+.theme-decay p { color: #AA5555; }
+
+/* Needle - sharp, chrome/white */
+.theme-needle { border-left: 3px solid var(--chrome); padding-left: 1.5rem; }
+.theme-needle p { color: var(--chrome); text-shadow: 0 0 10px var(--silver); }
+
+/* Nightmare/Dream - glitchy, toxic green */
+.theme-nightmare p,
+.theme-dream p {
+    color: var(--toxic);
+    text-shadow: 0 0 10px var(--toxic);
+}
+
+/* Apocalpse - red, blood */
+.theme-apocalypse {
+    background: linear-gradient(180deg, transparent 0%, rgba(102,0,0,0.3) 50%, transparent 100%);
+    border: 1px solid var(--blood);
+    padding: 2rem;
+}
+.theme-apocalypse p { color: #FF4444; }
+
+/* Chaos - flickering */
+.theme-chaos p {
+    animation: text-flicker 0.1s infinite;
+}
+
+@keyframes text-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Plea - gold/amber */
+.theme-plea p {
+    color: #D4A574;
+    font-style: italic;
+}
+
+/* Defiance - aggressive */
+.theme-defiance p {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   CONTROLS
+   ========================================== */
+.controls {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--rust);
+    background: rgba(5, 5, 5, 0.8);
+    color: var(--rust);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    background: var(--rust);
+    color: var(--void);
+    box-shadow: 0 0 20px var(--blood);
+}
+
+.control-btn .mute-icon { display: none; }
+.control-btn.muted .sound-icon { display: none; }
+.control-btn.muted .mute-icon { display: inline; }
+
+/* Theme Indicator */
+#theme-indicator {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    z-index: 100;
+    letter-spacing: 0.2em;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    html { font-size: 16px; }
+    .stanza { min-height: 60vh; }
+    .controls { bottom: 1rem; right: 1rem; }
+    #theme-indicator { display: none; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--rust); }
+
+::selection {
+    background: var(--rust);
+    color: var(--void);
+}

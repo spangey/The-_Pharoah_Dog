@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PHARAOH DOG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Entry Screen -->
+    <div id="entry-screen">
+        <div class="entry-content">
+            <h1 class="title" data-text="THE PHARAOH DOG">THE PHARAOH DOG</h1>
+            <button id="start-btn" class="start-button">INITIATE SEQUENCE</button>
+            <p class="warning">⚠ CONTAINS FLASHING IMAGES AND INDUSTRIAL AUDIO</p>
+        </div>
+    </div>
+
+    <!-- Canvas Background -->
+    <canvas id="visualizer"></canvas>
+
+    <!-- Scanlines Overlay -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Poem Content -->
+    <main id="poem">
+        <!-- SECTION: CITY OF DECAY -->
+        <section class="stanza theme-decay" data-theme="decay">
+            <p class="section-label">[ ROTTING CITY ]</p>
+            <p>The Pharaoh Dog looks down</p>
+            <p>scornfully upon my life and</p>
+            <p>dreams of the rotting corpse city</p>
+        </section>
+
+        <section class="stanza theme-decay" data-theme="decay">
+            <p>Los Angeles: the blackened womb spits forth</p>
+            <p>visions of today - tormented souls</p>
+            <p>shudder through disease ridden streets.</p>
+        </section>
+
+        <section class="stanza theme-anguish" data-theme="anguish">
+            <p>This psychotic, infected puss wound that has</p>
+            <p>become life today...</p>
+        </section>
+
+        <section class="stanza theme-plea" data-theme="plea">
+            <p>My GOD what have we done?</p>
+            <p>My GOD what will we do?</p>
+        </section>
+
+        <!-- SECTION: NIGHTMARE -->
+        <section class="stanza theme-nightmare" data-theme="nightmare">
+            <p class="section-label">[ NIGHTMARE ]</p>
+            <p>Nightmare. Reality. Dreams. Dust</p>
+            <p>Awake, but unable to move</p>
+            <p>unable to rise against this nameless death</p>
+        </section>
+
+        <section class="stanza theme-chaos" data-theme="chaos">
+            <p>Invasion. Trespass..upon our lives</p>
+            <p>Leaders insane.</p>
+        </section>
+
+        <!-- SECTION: ADDICTION -->
+        <section class="stanza theme-needle" data-theme="needle">
+            <p class="section-label">[ THE NEEDLE ]</p>
+            <p>My friend is hungry for the sting of the needle</p>
+            <p>once again</p>
+        </section>
+
+        <section class="stanza theme-america" data-theme="america">
+            <p>Life crumbles in the psychopathic landscape</p>
+            <p>that IS america</p>
+        </section>
+
+        <section class="stanza theme-drone" data-theme="drone">
+            <p>Mindless drones crowd streets, homes, shopping malls..</p>
+            <p>intent on maintaining the illusion</p>
+            <p>that everything is O.K......</p>
+        </section>
+
+        <section class="stanza theme-corruption" data-theme="corruption">
+            <p>Everything IS o.k..The whore rides</p>
+            <p>on the dust of angels & sleeps</p>
+            <p>in the pungent filth of her fornications</p>
+        </section>
+
+        <section class="stanza theme-america" data-theme="america">
+            <p>"God bless america" comes the cry of a drunk</p>
+            <p>from some enchanted, trash-strewn alley.</p>
+        </section>
+
+        <section class="stanza theme-decay" data-theme="decay">
+            <p>Heroin. Football. Rusted chevrolets.</p>
+            <p>Joe Bob found a sore on his scrotum today....</p>
+        </section>
+
+        <section class="stanza theme-irony" data-theme="irony">
+            <p>All is well. All is well.</p>
+        </section>
+
+        <!-- SECTION: THE DOG -->
+        <section class="stanza theme-pharaoh" data-theme="pharaoh">
+            <p class="section-label">[ THE PHARAOH DOG ]</p>
+            <p>So what of the Pharaoh Dog?</p>
+        </section>
+
+        <section class="stanza theme-knowledge" data-theme="knowledge">
+            <p>Long has he known of the corruption</p>
+            <p>& treachery in places on high...DEATH</p>
+            <p>and pain are his instruments, but</p>
+            <p>I borrow them every once in awhile to</p>
+            <p>perform an apocalyptic melody of my own</p>
+        </section>
+
+        <section class="stanza theme-violence" data-theme="violence">
+            <p>Puncture. Fuck. Stab. Slice..God this tastes good</p>
+            <p>I wonder what they will think when the ruins are uncovered?</p>
+        </section>
+
+        <!-- SECTION: CHAOS -->
+        <section class="stanza theme-chaos" data-theme="chaos">
+            <p class="section-label">[ CHAOS ]</p>
+            <p>Torture. Ruination. Diseased History.</p>
+            <p>Sodomizing preacher, Cranial-Rot, Beer garden, Syphilis</p>
+            <p>Wal Mart, Shoefucker, CIA middle-man</p>
+        </section>
+
+        <section class="stanza theme-list" data-theme="list">
+            <p>Stop sign, Dopefeind, Whorelust, Schizophrenia</p>
+            <p>Implants, Abduction, Buy Now!, Sold out</p>
+        </section>
+
+        <section class="stanza theme-prison" data-theme="prison">
+            <p>The cold bars, His mother, Fire, Wet cell</p>
+            <p>no more of this please......</p>
+        </section>
+
+        <!-- SECTION: QUEST -->
+        <section class="stanza theme-quest" data-theme="quest">
+            <p class="section-label">[ THE QUEST ]</p>
+            <p>But the diseased monk treads on</p>
+            <p>through the hallowed halls of retribution</p>
+            <p>seeking foolishly to achieve</p>
+            <p>some kind of a (GODDAMNMOTHERFUCKING!)</p>
+            <p>resolution</p>
+        </section>
+
+        <section class="stanza theme-plea" data-theme="plea">
+            <p>Dry, brittle lips whisper....WHY?</p>
+        </section>
+
+        <section class="stanza theme-learning" data-theme="learning">
+            <p>Through an alcoholic haze</p>
+            <p>I capture pieces of the teachings</p>
+            <p>of the dog. I bring them home</p>
+            <p>to burn my mind like sinsemilla</p>
+        </section>
+
+        <section class="stanza theme-madness" data-theme="madness">
+            <p>Speeches of madmen - Revolutionaries- Prophets</p>
+            <p>unsuspecting victims of unknown persuasion</p>
+        </section>
+
+        <section class="stanza theme-death" data-theme="death">
+            <p>Death of will bleeds the herd of life</p>
+            <p>Death of hope bleeds the streets tonight</p>
+        </section>
+
+        <section class="stanza theme-needle" data-theme="needle">
+            <p>(junkie-boy cocksucker out to score a dime bag)</p>
+        </section>
+
+        <section class="stanza theme-decay" data-theme="decay">
+            <p>corpse in a church, blue flesh in a trash bin</p>
+            <p>All you can eat at Gordos' tonight</p>
+        </section>
+
+        <section class="stanza theme-chaos" data-theme="chaos">
+            <p>Thought. Fear. Quest. Speaking in tongues</p>
+            <p>Cloudy bar. Useless whore.......</p>
+        </section>
+
+        <section class="stanza theme-violence" data-theme="violence">
+            <p>A beautiful knife fight in the mission district</p>
+        </section>
+
+        <!-- SECTION: DREAMS -->
+        <section class="stanza theme-dream" data-theme="dream">
+            <p class="section-label">[ THE DREAM ]</p>
+            <p>......but GOD the dreams. I woke the other night</p>
+            <p>and SOMETHING was with me</p>
+            <p>I could NOT move(fuckyousonofabitch)I could not move</p>
+            <p>Paralyzing fear. Attempted speach...somebody help..</p>
+        </section>
+
+        <section class="stanza theme-city" data-theme="city">
+            <p>Meanwhile the streets whisper and moan</p>
+            <p>passing thoughts of torn souls passed before</p>
+            <p>All of this is getting very old</p>
+        </section>
+
+        <section class="stanza theme-observation" data-theme="observation">
+            <p>The dog smiles- an overweight woman is</p>
+            <p>inspecting her nose with her finger</p>
+            <p>on a moldy park bench..The big picture</p>
+            <p>behind it all fades and quivers</p>
+        </section>
+
+        <section class="stanza theme-truth" data-theme="truth">
+            <p>Dog piss. Snapshot. The moon breaths truth</p>
+        </section>
+
+        <!-- SECTION: CONSPIRACY -->
+        <section class="stanza theme-conspiracy" data-theme="conspiracy">
+            <p class="section-label">[ CONSPIRACY ]</p>
+            <p>Wars behind the scenes. Travel brochures.</p>
+            <p>Starving innocents. Maggot feast. Pigs march on.</p>
+            <p>Scriptural virus. Jews killed by the pope.</p>
+            <p>Severed tendons of faith....</p>
+        </section>
+
+        <!-- SECTION: LAST DAYS -->
+        <section class="stanza theme-apocalypse" data-theme="apocalypse">
+            <p class="section-label last-days">[ ☠ LAST DAYS ☠ ]</p>
+            <p>Beast fuck. Burning atmosphere. Red moon.</p>
+            <p>Homosexual abomination put to death..rejoice!</p>
+            <p>Puking heroin feast. Fat girl wants to fuck:</p>
+            <p>CALL-867-5309. Poisoned liver</p>
+            <p>say no to hair loss. Knife fight. Drug war.</p>
+            <p>Obese child needs food. Felines in control of minds</p>
+        </section>
+
+        <!-- SECTION: DEFIANCE -->
+        <section class="stanza theme-defiance" data-theme="defiance">
+            <p class="section-label">[ DEFIANCE ]</p>
+            <p>Get the fuck away, I want none of your</p>
+            <p>problems. I will bite your fucking throat!</p>
+        </section>
+
+        <!-- SECTION: FINALE -->
+        <section class="stanza theme-exhaustion" data-theme="exhaustion">
+            <p class="section-label">[ EXHAUSTION ]</p>
+            <p>The Pharaoh Dog is tired, but sleep is forever elusive</p>
+            <p>until his day is through. The maggots continue to feast,</p>
+            <p>The pigs continue to destroy what is true</p>
+            <p>The dreams pursue the multitude</p>
+        </section>
+
+        <section class="stanza theme-finale" data-theme="finale">
+            <p class="final-line">as the TIME</p>
+            <p class="final-line draws">Draws</p>
+            <p class="final-line draws-near">near</p>
+        </section>
+    </main>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button id="mute-btn" class="control-btn" aria-label="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+            <span class="mute-icon">🔇</span>
+        </button>
+    </div>
+
+    <!-- Theme Indicator -->
+    <div id="theme-indicator"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
